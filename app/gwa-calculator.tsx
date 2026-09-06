@@ -796,6 +796,7 @@ export function GWACalculator({
             );
             if (!term) return;
             const matched = (term.courses ?? []).filter((c) => {
+                if (isNSTPCourse(c)) return false;
                 if (filterCore) return c.coreOnly || c.majorCode === undefined;
                 if (selectedMajor) return includeForMajor(c, selectedMajor);
                 return true;
@@ -831,7 +832,7 @@ export function GWACalculator({
                 const collected: Course[] = [];
                 for (const t of terms)
                     for (const c of t.courses ?? [])
-                        collected.push(c as Course);
+                        if (!isNSTPCourse(c)) collected.push(c as Course);
                 if (collected.length > 0)
                     applyPresetToPage(collected, snapshotForCourses(collected));
                 return;
@@ -842,7 +843,10 @@ export function GWACalculator({
                 const collected: Course[] = [];
                 for (const t of terms)
                     for (const c of t.courses ?? [])
-                        if (c.coreOnly || c.majorCode === undefined)
+                        if (
+                            !isNSTPCourse(c) &&
+                            (c.coreOnly || c.majorCode === undefined)
+                        )
                             collected.push(c as Course);
                 if (collected.length > 0)
                     applyPresetToPage(collected, snapshotForCourses(collected));
@@ -852,7 +856,10 @@ export function GWACalculator({
                 const collected: Course[] = [];
                 for (const t of terms)
                     for (const c of t.courses ?? [])
-                        if (includeForMajor(c, selectedMajor!))
+                        if (
+                            !isNSTPCourse(c) &&
+                            includeForMajor(c, selectedMajor!)
+                        )
                             collected.push(c as Course);
                 if (collected.length > 0)
                     applyPresetToPage(collected, snapshotForCourses(collected));
@@ -866,6 +873,7 @@ export function GWACalculator({
             const collected: Course[] = [];
             for (const t of allTerms)
                 for (const c of t.courses ?? []) {
+                    if (isNSTPCourse(c)) continue;
                     if (filterCore) {
                         if (c.coreOnly || c.majorCode === undefined)
                             collected.push(c as Course);
@@ -2326,7 +2334,7 @@ function PresetInput({
             (t) => t.year === p.year && t.semester === p.semester,
         );
         if (!term) return 0;
-        let courses = term.courses ?? [];
+        let courses = (term.courses ?? []).filter((c) => !isNSTPCourse(c));
         if (p.core)
             courses = courses.filter(
                 (c) => c.coreOnly || c.majorCode === undefined,
@@ -2424,6 +2432,7 @@ function PresetInput({
                                         [];
                                     for (const t of allTerms) {
                                         for (const c of t.courses ?? []) {
+                                            if (isNSTPCourse(c)) continue;
                                             if (pp.core) {
                                                 if (
                                                     c.coreOnly ||
@@ -2561,7 +2570,8 @@ function PresetInput({
                                         const collected = [];
                                         for (const t of terms)
                                             for (const c of t.courses ?? [])
-                                                collected.push(c);
+                                                if (!isNSTPCourse(c))
+                                                    collected.push(c);
                                         groups.push({
                                             key: "ALL",
                                             label: "All",
@@ -2574,7 +2584,10 @@ function PresetInput({
                                             const collected = [];
                                             for (const t of terms)
                                                 for (const c of t.courses ?? [])
-                                                    if (includeForMajor(c, m))
+                                                    if (
+                                                        !isNSTPCourse(c) &&
+                                                        includeForMajor(c, m)
+                                                    )
                                                         collected.push(c);
                                             const majorObj =
                                                 curriculumData?.majors?.find(
@@ -2594,9 +2607,10 @@ function PresetInput({
                                             for (const t of terms)
                                                 for (const c of t.courses ?? [])
                                                     if (
-                                                        c.coreOnly ||
-                                                        c.majorCode ===
-                                                            undefined
+                                                        !isNSTPCourse(c) &&
+                                                        (c.coreOnly ||
+                                                            c.majorCode ===
+                                                                undefined)
                                                     )
                                                         collected.push(c);
                                             groups.push({
@@ -2877,41 +2891,48 @@ function PresetInput({
                                                                                 unitsForPreset(
                                                                                     p,
                                                                                 );
-                                                                            const newIncluded =
-                                                                                curriculumData?.term
-                                                                                    .find(
-                                                                                        (
-                                                                                            t,
-                                                                                        ) =>
-                                                                                            t.year ===
-                                                                                                p.year &&
-                                                                                            t.semester ===
-                                                                                                p.semester,
-                                                                                    )
-                                                                                    ?.courses.filter(
-                                                                                        (
-                                                                                            c,
-                                                                                        ) => {
-                                                                                            if (
-                                                                                                p.core
-                                                                                            )
-                                                                                                return (
-                                                                                                    c.coreOnly ||
-                                                                                                    c.majorCode ===
-                                                                                                        undefined
-                                                                                                );
-                                                                                            else if (
-                                                                                                p.major
-                                                                                            )
-                                                                                                return includeForMajor(
-                                                                                                    c,
-                                                                                                    p.major!,
-                                                                                                );
-                                                                                            else
-                                                                                                return true;
-                                                                                        },
-                                                                                    ) ??
-                                                                                [];
+                                                                             const newIncluded =
+                                                                                (
+                                                                                    curriculumData?.term
+                                                                                        .find(
+                                                                                            (
+                                                                                                t,
+                                                                                            ) =>
+                                                                                                t.year ===
+                                                                                                    p.year &&
+                                                                                                t.semester ===
+                                                                                                    p.semester,
+                                                                                        )
+                                                                                        ?.courses.filter(
+                                                                                            (
+                                                                                                c,
+                                                                                            ) => {
+                                                                                                if (
+                                                                                                    isNSTPCourse(
+                                                                                                        c,
+                                                                                                    )
+                                                                                                )
+                                                                                                    return false;
+                                                                                                if (
+                                                                                                    p.core
+                                                                                                )
+                                                                                                    return (
+                                                                                                        c.coreOnly ||
+                                                                                                        c.majorCode ===
+                                                                                                            undefined
+                                                                                                    );
+                                                                                                else if (
+                                                                                                    p.major
+                                                                                                )
+                                                                                                    return includeForMajor(
+                                                                                                        c,
+                                                                                                        p.major!,
+                                                                                                    );
+                                                                                                else
+                                                                                                    return true;
+                                                                                            },
+                                                                                        ) ?? []
+                                                                                );
                                                                             const snap =
                                                                                 snapshotFor(
                                                                                     newIncluded,
@@ -3068,40 +3089,47 @@ function PresetInput({
                                                                                         p,
                                                                                     );
                                                                                 const newIncluded =
-                                                                                    curriculumData?.term
-                                                                                        .find(
-                                                                                            (
-                                                                                                t,
-                                                                                            ) =>
-                                                                                                t.year ===
-                                                                                                    p.year &&
-                                                                                                t.semester ===
-                                                                                                    p.semester,
-                                                                                        )
-                                                                                        ?.courses.filter(
-                                                                                            (
-                                                                                                c,
-                                                                                            ) => {
-                                                                                                if (
-                                                                                                    p.core
-                                                                                                )
-                                                                                                    return (
-                                                                                                        c.coreOnly ||
-                                                                                                        c.majorCode ===
-                                                                                                            undefined
-                                                                                                    );
-                                                                                                else if (
-                                                                                                    p.major
-                                                                                                )
-                                                                                                    return includeForMajor(
-                                                                                                        c,
-                                                                                                        p.major!,
-                                                                                                    );
-                                                                                                else
-                                                                                                    return true;
-                                                                                            },
-                                                                                        ) ??
-                                                                                    [];
+                                                                                    (
+                                                                                        curriculumData?.term
+                                                                                            .find(
+                                                                                                (
+                                                                                                    t,
+                                                                                                ) =>
+                                                                                                    t.year ===
+                                                                                                        p.year &&
+                                                                                                    t.semester ===
+                                                                                                        p.semester,
+                                                                                            )
+                                                                                            ?.courses.filter(
+                                                                                                (
+                                                                                                    c,
+                                                                                                ) => {
+                                                                                                    if (
+                                                                                                        isNSTPCourse(
+                                                                                                            c,
+                                                                                                        )
+                                                                                                    )
+                                                                                                        return false;
+                                                                                                    if (
+                                                                                                        p.core
+                                                                                                    )
+                                                                                                        return (
+                                                                                                            c.coreOnly ||
+                                                                                                            c.majorCode ===
+                                                                                                                undefined
+                                                                                                        );
+                                                                                                    else if (
+                                                                                                        p.major
+                                                                                                    )
+                                                                                                        return includeForMajor(
+                                                                                                            c,
+                                                                                                            p.major!,
+                                                                                                        );
+                                                                                                    else
+                                                                                                        return true;
+                                                                                                },
+                                                                                            ) ?? []
+                                                                                    );
                                                                                 const snap =
                                                                                     snapshotFor(
                                                                                         newIncluded,
@@ -3564,6 +3592,12 @@ function CourseRowGradeSelector({
             </Combobox>
         </div>
     );
+}
+
+function isNSTPCourse(c: { code?: string; name?: string }) {
+    if (c.code && /^NSTP/i.test(c.code.trim())) return true;
+    if (c.name && /National Service Training Program/i.test(c.name)) return true;
+    return false;
 }
 
 function courseHasMajor(
