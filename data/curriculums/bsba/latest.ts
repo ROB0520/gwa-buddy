@@ -59,6 +59,11 @@ export default {
 					code: "PATHFit 01",
 					name: "Movement Competency Training",
 					units: 2
+				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
 				}
 			]
 		},
@@ -104,6 +109,11 @@ export default {
 				{
 					code: "Elective 2",
 					name: "Personal Finance",
+					units: 3
+				},
+				{
+					code: "NSTP 2",
+					name: "National Service Training Program 2",
 					units: 3
 				}
 			]

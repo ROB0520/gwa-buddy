@@ -47,8 +47,13 @@ export default {
 					code: "PROF ED 2",
 					name: "The Child and Adolescent Learners and Learning Principles",
 					units: 3
+				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
 				}
 			]
-		},
+		}
 	]
 } satisfies Curriculum;

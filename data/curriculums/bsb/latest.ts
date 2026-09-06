@@ -51,6 +51,11 @@ export default {
 					name: "Movement Competency Training",
 					units: 2,
 					majorCode: "MB"
+				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
 				}
 			]
 		},
@@ -99,6 +104,11 @@ export default {
 					name: "Organic Molecules Laboratory",
 					units: 1,
 					majorCode: "MB"
+				},
+				{
+					code: "NSTP 2",
+					name: "National Service Training Program 2",
+					units: 3
 				}
 			]
 		},

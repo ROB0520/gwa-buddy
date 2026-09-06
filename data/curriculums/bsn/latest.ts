@@ -53,6 +53,11 @@ export default {
 					name: "Purposive Communication",
 					units: 3
 				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
+				}
 			]
 		}
 	]

@@ -67,6 +67,11 @@ export default {
 					code: "Math 2",
 					name: "Plane Trigonometry",
 					units: 3
+				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
 				}
 			]
 		},
@@ -127,6 +132,11 @@ export default {
 				{
 					code: "Math 3",
 					name: "Analytic Geometry",
+					units: 3
+				},
+				{
+					code: "NSTP 2",
+					name: "National Service Training Program 2",
 					units: 3
 				}
 			]

@@ -43,6 +43,11 @@ export default {
 					name: "Professional Development and Applied Ethics",
 					units: 3
 				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
+				}
 			]
 		},
 		{

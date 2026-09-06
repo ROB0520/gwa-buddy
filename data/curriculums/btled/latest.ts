@@ -55,6 +55,11 @@ export default {
 					code: "PROF ED 02",
 					name: "The Child and Adolescent Learner and Learning Principles",
 					units: 3
+				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
 				}
 			]
 		},
@@ -106,6 +111,11 @@ export default {
 					name: "Introduction to ICT Specializations I",
 					units: 3,
 					majorCode: "HE"
+				},
+				{
+					code: "NSTP 2",
+					name: "National Service Training Program 2",
+					units: 3
 				}
 			]
 		},

@@ -42,6 +42,11 @@ export default {
 					code: "PE 01",
 					name: "Movement Competency Training",
 					units: 2
+				},
+				{
+					code: "NSTP 1",
+					name: "National Service Training Program 1",
+					units: 3
 				}
 			]
 		},
@@ -83,6 +88,11 @@ export default {
 					code: "PE 02",
 					name: "Exercise-based Fitness Activities",
 					units: 2
+				},
+				{
+					code: "NSTP 2",
+					name: "National Service Training Program 2",
+					units: 3
 				}
 			]
 		},
