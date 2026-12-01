@@ -58,10 +58,10 @@ export default async function ClassStandingPage({
                     <p>
                         Email me at{" "}
                         <Link
-                            href="mailto:gwabuddy@aleczr.link?subject=GWA%20Buddy%20Suggestions"
+                            href="mailto:contact.aleczr+gwa@gmail.com?subject=GWA%20Buddy%20Suggestions"
                             className="text-primary hover:text-primary/80!"
                         >
-                            gwabuddy@aleczr.link
+                            contact.aleczr+gwa@gmail.com
                         </Link>
                     </p>
                 </AlertDescription>

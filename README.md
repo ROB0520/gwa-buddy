@@ -192,7 +192,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Contact
 
-For questions, suggestions, or course additions: [gwabuddy@aleczr.link](mailto:gwabuddy@aleczr.link)
+For questions, suggestions, or course additions: [contact.aleczr+gwa@gmail.com](mailto:contact.aleczr+gwa@gmail.com)
 
 ---
 

@@ -382,10 +382,10 @@ const tourSteps: TourStepType[] = [
                 program, semester, or course is missing or incorrect, you can
                 email your COR or Course Prospectus at{" "}
                 <Link
-                    href="mailto:gwabuddy@aleczr.link?subject=GWA%20Buddy%20Suggestions"
+                    href="mailto:contact.aleczr+gwa@gmail.com?subject=GWA%20Buddy%20Suggestions"
                     className="text-primary hover:text-primary/80!"
                 >
-                    gwabuddy@aleczr.link
+                    contact.aleczr+gwa@gmail.com
                 </Link>
                 .
             </>
@@ -938,7 +938,7 @@ export function GWACalculator({
                         <EmptyContent>
                             <Button asChild>
                                 <Link
-                                    href="mailto:gwabuddy@aleczr.link?subject=GWA%20Buddy%20Suggestions"
+                                    href="mailto:contact.aleczr+gwa@gmail.com?subject=GWA%20Buddy%20Suggestions"
                                     className="text-primary hover:text-primary/80!"
                                 >
                                     Send Email
@@ -1923,7 +1923,7 @@ function ProgramList({
                         <EmptyContent>
                             <Button asChild>
                                 <Link
-                                    href="mailto:gwabuddy@aleczr.link?subject=GWA%20Buddy%20Suggestions"
+                                    href="mailto:contact.aleczr+gwa@gmail.com?subject=GWA%20Buddy%20Suggestions"
                                     className="text-primary hover:text-primary/80!"
                                 >
                                     Send Email
